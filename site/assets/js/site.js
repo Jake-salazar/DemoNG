@@ -28,6 +28,18 @@
     $$("[data-hk-day]").forEach(function (t) { t.textContent = day; });
   }
   tick(); setInterval(tick, 20000);
+  /* small analogue dial beside the Hong Kong time (UTC+8, no daylight saving) */
+  var dial = $("[data-hk-dial]");
+  if (dial) {
+    var t0 = Math.floor(Date.now() / 1000), hands = { h: $(".h", dial), m: $(".m", dial), s: $(".s", dial) };
+    var setHands = function () {
+      var sec = Math.floor(Date.now() / 1000), hk = sec + 8 * 3600;
+      hands.h.style.transform = "rotate(" + ((hk % 43200) / 120).toFixed(2) + "deg)";
+      hands.m.style.transform = "rotate(" + ((hk % 3600) / 10).toFixed(2) + "deg)";
+      hands.s.style.transform = "rotate(" + ((t0 % 60) + (sec - t0)) * 6 + "deg)";
+    };
+    setHands(); setInterval(setHands, reduced ? 20000 : 1000);
+  }
   $$("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 
   /* ---------- job application form (used in the dialog and on its own page) ---------- */
@@ -281,7 +293,7 @@
   $$("form[data-form]").forEach(bindForm);
 
   /* ---------- motion: spinning ring, drifting strip, method rail ---------- */
-  var ringSpin = $("[data-ring-spin]"), strip = $("[data-ticker]"), method = $("[data-method]"), motionBtn = $("[data-motion]");
+  var ringSpin = $("[data-ring-spin]"), strip = $("[data-ticker]"), method = $("[data-method]"), motionBtns = $$("[data-motion]");
   var MK = "gh.motion", motionOn = true;
   try { motionOn = localStorage.getItem(MK) !== "off"; } catch (e) {}
 
@@ -307,20 +319,45 @@
   function setMotion(on) {
     motionOn = on;
     root.classList.toggle("motion-off", !on);
-    if (motionBtn) { motionBtn.setAttribute("aria-pressed", on ? "false" : "true"); motionBtn.textContent = on ? "Pause motion" : "Play motion"; }
+    motionBtns.forEach(function (b) { b.setAttribute("aria-pressed", on ? "false" : "true"); b.textContent = on ? "Pause motion" : "Play motion"; });
     try { localStorage.setItem(MK, on ? "on" : "off"); } catch (e) {}
   }
-  if (motionBtn && !reduced) {
-    motionBtn.hidden = false;
+  if (motionBtns.length && !reduced) {
     setMotion(motionOn);
-    motionBtn.addEventListener("click", function () { setMotion(!motionOn); });
+    motionBtns.forEach(function (b) { b.hidden = false; b.addEventListener("click", function () { setMotion(!motionOn); }); });
+  } else if (!motionOn && !reduced) root.classList.add("motion-off");
+
+  /* the hero mark leans a few pixels away from the pointer */
+  var hero = $(".hero"), heroRing = $(".hero__ring");
+  if (hero && heroRing && !reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    hero.addEventListener("pointermove", function (e) {
+      if (!motionOn) return;
+      var r = hero.getBoundingClientRect();
+      heroRing.style.setProperty("--px", (((e.clientX - r.left) / r.width - 0.5) * -26).toFixed(1) + "px");
+      heroRing.style.setProperty("--py", (((e.clientY - r.top) / r.height - 0.5) * -18).toFixed(1) + "px");
+    });
+    hero.addEventListener("pointerleave", function () { heroRing.style.setProperty("--px", "0px"); heroRing.style.setProperty("--py", "0px"); });
   }
 
-  var ticking = false;
+  /* the pull quote arrives a word at a time */
+  $$("blockquote[data-reveal]").forEach(function (q) {
+    if (reduced || q.children.length) return;
+    var words = q.textContent.trim().split(/\s+/);
+    q.textContent = "";
+    words.forEach(function (w, i) {
+      var sp = doc.createElement("span"); sp.className = "w"; sp.style.setProperty("--i", i); sp.textContent = w;
+      q.appendChild(sp); if (i < words.length - 1) q.appendChild(doc.createTextNode(" "));
+    });
+    q.classList.add("words");
+  });
+
+  var ticking = false, progress = $("[data-progress]"), brandRing = $(".header .brand__ring");
   function onScroll() {
     ticking = false;
     if (reduced) return;
     var y = window.scrollY;
+    if (progress) progress.style.transform = "scaleX(" + Math.min(1, y / Math.max(1, doc.documentElement.scrollHeight - innerHeight)).toFixed(4) + ")";
+    if (brandRing && motionOn) brandRing.style.setProperty("--sr", (y * 0.12).toFixed(1) + "deg");
     if (ringSpin && motionOn && y < innerHeight * 1.8) ringSpin.style.transform = "rotate(" + (y * 0.12).toFixed(2) + "deg)";
     if (method) {
       var r = method.getBoundingClientRect();
@@ -339,7 +376,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
-    $$("[data-reveal], .service").forEach(function (el) { io.observe(el); });
+    $$("[data-reveal], [data-stagger], .service").forEach(function (el) { io.observe(el); });
 
     var num = $("[data-service-num]"), toc = $$(".services__toc a");
     if (num) {
@@ -352,6 +389,7 @@
             if (!reduced && num.firstChild.animate) num.firstChild.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.7,.1,1)" });
           }
           toc.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
+          $$("[data-service]").forEach(function (sv) { sv.classList.toggle("is-active", sv === en.target); });
         });
       }, { rootMargin: "-40% 0px -55% 0px" });
       $$("[data-service]").forEach(function (s) { so.observe(s); });
@@ -368,7 +406,7 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("main section[id]").forEach(function (s) { no.observe(s); });
   } else {
-    $$("[data-reveal], .service").forEach(function (el) { el.classList.add("is-in"); });
+    $$("[data-reveal], [data-stagger], .service").forEach(function (el) { el.classList.add("is-in"); });
   }
 
   window.GHReady = true;

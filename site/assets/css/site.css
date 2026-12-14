@@ -519,8 +519,54 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .js-anim .service__fig .g { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) 0.15s; }
 .js-anim .service.is-in .service__fig .g { stroke-dashoffset: 0; }
 
+/* reading progress along the bottom edge of the header */
+.header .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+/* the header mark turns as the page scrolls, and a half turn more on hover */
+.header .brand__ring { transform: rotate(calc(var(--sr, 0deg) + var(--hr, 0deg))); transition: transform 0.9s var(--ease); }
+.header .brand:hover .brand__ring, .header .brand:focus-visible .brand__ring { --hr: 180deg; transform: rotate(calc(var(--sr, 0deg) + var(--hr, 0deg))); }
+/* hero: a fine dial turns against the ring, and the whole mark leans from the pointer */
+.ring-dial { transform-origin: 50px 50px; opacity: 0.5; animation: spin 140s linear infinite reverse; }
+.motion-off .ring-dial { animation-play-state: paused; }
+.hero__ring { translate: var(--px, 0px) var(--py, 0px); transition: translate 1.4s var(--ease); }
+/* services: title rises, points follow, and the mark of the one being read keeps turning */
+.js-anim .service h3 { clip-path: inset(0 0 100% 0); transform: translateY(0.4em); transition: clip-path 0.8s var(--ease) 0.05s, transform 0.8s var(--ease) 0.05s; }
+.js-anim .service.is-in h3 { clip-path: inset(-0.2em -0.1em -0.3em -0.1em); transform: none; }
+.js-anim .service li { opacity: 0; transform: translateX(-0.75rem); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: 0.3s; }
+.js-anim .service li:nth-child(2) { transition-delay: 0.39s; }
+.js-anim .service li:nth-child(3) { transition-delay: 0.48s; }
+.js-anim .service.is-in li { opacity: 1; transform: none; }
+.service.is-active .service__fig .r { animation: spin 48s linear infinite; }
+.motion-off .service.is-active .service__fig .r { animation-play-state: paused; }
+/* rows that arrive one after another */
+.js-anim [data-stagger] > * { opacity: 0; transform: translateY(1.25rem); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.js-anim [data-stagger] > :nth-child(2) { transition-delay: 0.08s; }
+.js-anim [data-stagger] > :nth-child(3) { transition-delay: 0.16s; }
+.js-anim [data-stagger] > :nth-child(4) { transition-delay: 0.24s; }
+.js-anim [data-stagger] > :nth-child(n+5) { transition-delay: 0.32s; }
+.js-anim [data-stagger].is-in > * { opacity: 1; transform: none; }
+/* method: each step marker rings once as the rail reaches it; the quote lands word by word */
+.step::after { content: ""; position: absolute; top: 0; left: 0; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; pointer-events: none; }
+.js-anim .step.is-on::after { animation: ping 1s var(--ease); }
+@keyframes ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+.js-anim blockquote.words[data-reveal], .js-anim blockquote.words[data-reveal].is-in { clip-path: none; transform: none; }
+.js-anim blockquote.words .w { display: inline-block; opacity: 0; transform: translateY(0.45em) rotate(2deg); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i) * 85ms); }
+.js-anim blockquote.words.is-in .w { opacity: 1; transform: none; }
+/* footer wordmark rises out of a mask */
+.js-anim .footer__word[data-reveal] { clip-path: inset(0 0 100% 0); transform: translateY(22%); transition: clip-path 1.2s var(--ease), transform 1.2s var(--ease); }
+.js-anim .footer__word[data-reveal].is-in { clip-path: inset(-5% 0 -5% 0); transform: none; }
+/* Hong Kong time: a small working dial */
+.hk { display: flex; align-items: center; gap: 0.8rem; font-size: 1.125rem; }
+.hk__dial { width: 2.25rem; height: 2.25rem; flex: none; fill: none; stroke: var(--on-dark); stroke-width: 1.5; stroke-linecap: round; }
+.hk__dial circle { stroke: var(--gold); }
+.hk__dial path { transform-origin: 20px 20px; }
+.hk__dial .h { stroke-width: 2.4; }
+.hk__dial .s { stroke: var(--gold-hi); stroke-width: 1; transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.motion-off .hk__dial .s { display: none; }
+.steps li { transition: background 0.5s var(--ease); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hk__dial .s { display: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
