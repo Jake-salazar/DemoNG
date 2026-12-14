@@ -22,12 +22,13 @@
 
 <!-- Sign in -->
 <main class="gate" data-gate>
+  <svg class="gate__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#gh-mark"/></svg>
   <div class="gate__card">
     <a class="brand" href="../" aria-label="Golden Hero Ltd, back to the website">
       <svg aria-hidden="true"><use href="#gh-mark"/></svg>
       <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span>
     </a>
-    <h1>Sign in to the <em>inbox</em></h1>
+    <h1>Sign in to the inbox</h1>
     <p>Every enquiry, assessment request and job application from the website lands here.</p>
     <form class="form" data-login novalidate style="grid-template-columns:1fr">
       <div class="field">
@@ -49,7 +50,6 @@
       <svg aria-hidden="true"><use href="#gh-mark"/></svg>
       <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span>
     </a>
-    <span class="badge" data-mode title="Where submissions are stored">Checking storage</span>
     <span class="bar__sp"></span>
     <a class="btn btn--ghost btn--sm" href="../">View website</a>
     <button class="btn btn--ghost btn--sm" type="button" data-signout>Sign out</button>
@@ -57,14 +57,14 @@
 
   <div class="work">
     <nav class="rail" aria-label="Filter the inbox">
-      <h2 class="label">Inbox</h2>
+      <h2 class="wide">Inbox</h2>
       <div class="rail__group" data-type-filters>
         <button type="button" data-type="" aria-pressed="true">Everything <b data-count="all">0</b></button>
         <button type="button" data-type="enquiry" aria-pressed="false">Enquiries <b data-count="enquiry">0</b></button>
         <button type="button" data-type="assessment" aria-pressed="false">Assessments <b data-count="assessment">0</b></button>
         <button type="button" data-type="application" aria-pressed="false">Applications <b data-count="application">0</b></button>
       </div>
-      <h2 class="label">Status</h2>
+      <h2 class="wide">Status</h2>
       <div class="rail__group" data-status-filters>
         <button type="button" data-status="" aria-pressed="true">Any status</button>
         <button type="button" data-status="new" aria-pressed="false"><i class="dot dot--new"></i>New <b data-count="new">0</b></button>
@@ -72,13 +72,13 @@
         <button type="button" data-status="replied" aria-pressed="false"><i class="dot dot--replied"></i>Replied <b data-count="replied">0</b></button>
         <button type="button" data-status="archived" aria-pressed="false"><i class="dot dot--archived"></i>Archived <b data-count="archived">0</b></button>
       </div>
-      <p class="rail__note" data-mode-note></p>
+      <p class="rail__note"><b data-mode>Checking storage</b><span data-mode-note></span></p>
     </nav>
 
     <main class="main" id="main">
       <div class="main__head">
         <div>
-          <span class="label" data-today></span>
+          <span class="sub" data-today></span>
           <h1>Inbox</h1>
         </div>
         <div class="tools">
@@ -87,17 +87,12 @@
         </div>
       </div>
 
-      <dl class="tiles">
-        <div><dt>Waiting for a reply</dt><dd data-tile="new">0</dd></div>
-        <div><dt>In review</dt><dd data-tile="in-review">0</dd></div>
-        <div><dt>Received in the last 7 days</dt><dd data-tile="week">0</dd></div>
-        <div><dt>All time</dt><dd data-tile="all">0</dd></div>
-      </dl>
+      <p class="summary"><b data-tile="new">0</b> waiting for a reply<span></span><b data-tile="in-review">0</b> in review<span></span><b data-tile="week">0</b> received in the last 7 days<span></span><b data-tile="all">0</b> in total</p>
 
       <div class="search">
         <label class="vh" for="q">Search the inbox</label>
         <input class="input" id="q" type="search" placeholder="Search by name, company, email or reference" autocomplete="off">
-        <span class="label" data-showing aria-live="polite"></span>
+        <span class="search__count" data-showing aria-live="polite"></span>
       </div>
 
       <div class="list" data-list role="list"></div>
