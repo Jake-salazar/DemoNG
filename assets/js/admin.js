@@ -42,6 +42,7 @@
   /* ---------- sign in ---------- */
   function showApp() {
     $("[data-gate]").hidden = true; $("[data-app]").hidden = false;
+    $("[data-inbox-title]").focus();
     load();
   }
   $("[data-login]").addEventListener("submit", function (e) {
@@ -100,18 +101,17 @@
     $("[data-showing]").textContent = records.length ? rows.length + " of " + records.length + " shown" : "";
     $("[data-empty]").hidden = records.length > 0;
     $(".main__foot").hidden = records.length === 0;
-    if (!records.length) { list.innerHTML = ""; return; }
-    if (!rows.length) { list.innerHTML = '<p style="padding:2rem 0;color:var(--on-light-muted)">No entries match these filters. Clear the search or pick another filter.</p>'; return; }
-    list.innerHTML = '<div class="list__head" aria-hidden="true"><span>Reference</span><span>Type</span><span>From</span><span>About</span><span>Status</span></div>' +
-      rows.map(function (r) {
-        return '<button type="button" role="listitem" class="row' + (r.status === "new" ? " is-new" : "") + '" data-id="' + esc(r.id) + '">' +
-          '<span class="row__ref">' + esc(r.ref) + '</span>' +
-          '<span class="row__type">' + esc(TYPE[r.type] || r.type) + '</span>' +
-          '<span class="row__who">' + esc(who(r)) + (r.data.sample ? '<span class="sample">Sample</span>' : "") + '<small>' + esc(r.data.company || r.data.email || "") + '</small></span>' +
-          '<span class="row__what">' + esc(what(r)) + '</span>' +
-          '<span class="row__meta"><span class="pill"><i class="dot dot--' + esc(r.status) + '"></i>' + esc(STATUS[r.status] || r.status) + '</span><span>' + esc(when(r.createdAt)) + '</span></span>' +
-          '</button>';
-      }).join("");
+    $("[data-list-head]").hidden = rows.length === 0;
+    $("[data-nomatch]").hidden = !(records.length && !rows.length);
+    list.innerHTML = rows.map(function (r) {
+      return '<li><button type="button" class="row' + (r.status === "new" ? " is-new" : "") + '" data-id="' + esc(r.id) + '">' +
+        '<span class="row__ref">' + esc(r.ref) + '</span>' +
+        '<span class="row__type">' + esc(TYPE[r.type] || r.type) + '</span>' +
+        '<span class="row__who">' + esc(who(r)) + (r.data.sample ? '<span class="sample">Sample</span>' : "") + '<small>' + esc(r.data.company || r.data.email || "") + '</small></span>' +
+        '<span class="row__what">' + esc(what(r)) + '</span>' +
+        '<span class="row__meta"><span class="pill"><i class="dot dot--' + esc(r.status) + '"></i>' + esc(STATUS[r.status] || r.status) + '</span><span>' + esc(when(r.createdAt)) + '</span></span>' +
+        '</button></li>';
+    }).join("");
   }
 
   /* ---------- filters ---------- */
@@ -163,17 +163,20 @@
       dlg.close(); toast("Saved changes to " + current.ref + "."); return load();
     }).catch(function (ex) { toast("Could not save. " + ex.message, true); });
   });
-  var delBtn = $("[data-d-delete]"), delArmed = null;
-  delBtn.addEventListener("click", function () {
-    if (!delArmed) {
-      delBtn.textContent = "Click again to delete";
-      delArmed = setTimeout(function () { delArmed = null; delBtn.textContent = "Delete entry"; }, 3500);
-      return;
-    }
-    clearTimeout(delArmed); delArmed = null; delBtn.textContent = "Delete entry";
-    S.remove(current.id, key).then(function () { dlg.close(); toast("Deleted " + current.ref + "."); return load(); })
-      .catch(function (ex) { toast("Could not delete. " + ex.message, true); });
+  var confirmBox = $("[data-d-confirm]");
+  $("[data-d-delete]").addEventListener("click", function () {
+    $("[data-d-confirm-text]").textContent = "Delete " + current.ref + "? This cannot be undone.";
+    confirmBox.hidden = false; $("[data-d-yes]").focus();
   });
+  $("[data-d-no]").addEventListener("click", function () { confirmBox.hidden = true; $("[data-d-delete]").focus(); });
+  $("[data-d-yes]").addEventListener("click", function () {
+    var ref = current.ref;
+    S.remove(current.id, key).then(function () {
+      lastRow = null; dlg.close(); toast("Deleted " + ref + ".");
+      return load().then(function () { var next = $(".row") || $("#q"); if (next) next.focus(); });
+    }).catch(function (ex) { toast("Could not delete. " + ex.message, true); });
+  });
+  dlg.addEventListener("close", function () { confirmBox.hidden = true; });
 
   /* ---------- export ---------- */
   $("[data-export]").addEventListener("click", function () {
