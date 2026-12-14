@@ -62,9 +62,10 @@ Edit files in `src/`, then run `npm run build`. Styles and scripts live in
 
 ## Deploying to GitHub Pages
 
-`.github/workflows/pages.yml` builds and publishes `site/` on every push to
-`main`. In the repository settings, set **Pages → Source** to **GitHub Actions**
-once.
+The live preview is served from the `gh-pages` branch, which holds the contents
+of `site/` and nothing else. To publish a change, commit it on `main`, then run
+`npm run deploy`. That rebuilds the pages and pushes `site/` to `gh-pages`;
+GitHub Pages picks it up within a minute or so.
 
 ## Before this goes live for real
 

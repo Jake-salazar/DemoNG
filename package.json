@@ -6,7 +6,10 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node server/server.js",
-    "dev": "node build.mjs && node server/server.js"
+    "dev": "node build.mjs && node server/server.js",
+    "deploy": "node build.mjs && git diff --quiet -- site && git push origin \"$(git subtree split --prefix site HEAD)\":refs/heads/gh-pages --force"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
