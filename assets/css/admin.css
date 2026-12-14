@@ -6,6 +6,8 @@
 .gate :focus-visible { outline-color: var(--gold-hi); }
 .gate__card { position: relative; width: min(30rem, 100%); display: grid; gap: 1.5rem; }
 .gate__mark { position: absolute; right: -14vw; top: 50%; width: min(64vw, 56rem); transform: translateY(-50%); }
+@media (prefers-reduced-motion: no-preference) { .gate__mark { animation: gate-in 1.8s var(--ease) both; } }
+@keyframes gate-in { from { opacity: 0; transform: translateY(-50%) scale(0.94) rotate(-30deg); } }
 @media (max-width: 62rem) { .gate__mark { opacity: 0.14; right: -30vw; width: 110vw; } }
 .gate h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 7vw, 4.25rem); letter-spacing: -0.045em; line-height: 0.95; margin-top: 1.5rem; }
 .gate p { color: var(--on-dark-muted); }
