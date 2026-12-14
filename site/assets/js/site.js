@@ -353,6 +353,12 @@
   });
 
   var figs = $$(".service__fig");
+  /* value cards: lit on hover where there is a pointer, otherwise the one nearest the middle of the screen */
+  var values = $$("[data-value]"), canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (canHover) values.forEach(function (v) {
+    v.addEventListener("pointerenter", function () { v.classList.add("is-lit"); });
+    v.addEventListener("pointerleave", function () { v.classList.remove("is-lit"); });
+  });
   var ticking = false, progress = $("[data-progress]"), brandRing = $(".header .brand__ring");
   function onScroll() {
     ticking = false;
@@ -360,6 +366,14 @@
     var y = window.scrollY;
     if (progress) progress.style.transform = "scaleX(" + Math.min(1, y / Math.max(1, doc.documentElement.scrollHeight - innerHeight)).toFixed(4) + ")";
     if (brandRing && motionOn) brandRing.style.setProperty("--sr", (y * 0.12).toFixed(1) + "deg");
+    if (values.length && !canHover) {
+      var best = null, bd = 1e9;
+      if (motionOn) values.forEach(function (v) {
+        var r = v.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - innerHeight * 0.48);
+        if (d < bd) { bd = d; best = v; }
+      });
+      values.forEach(function (v) { v.classList.toggle("is-lit", v === best && bd < innerHeight * 0.32); });
+    }
     /* service icons: --p draws the icon as it comes up the screen, --q keeps counting so the gears keep turning */
     figs.forEach(function (f) {
       if (!motionOn) { f.style.setProperty("--p", "1"); return; }
@@ -367,7 +381,7 @@
       if (r.bottom < -200 || r.top > innerHeight + 200) return;
       var q = (innerHeight - r.top) / innerHeight;
       f.style.setProperty("--q", q.toFixed(3));
-      f.style.setProperty("--p", Math.max(0, Math.min(1, (q - 0.12) / 0.45)).toFixed(3));
+      f.style.setProperty("--p", Math.max(0, Math.min(1, (q - 0.12) / (f.classList.contains("value__fig") ? 0.3 : 0.45))).toFixed(3));
     });
     if (ringSpin && motionOn && y < innerHeight * 1.8) ringSpin.style.transform = "rotate(" + (y * 0.12).toFixed(2) + "deg)";
     if (method) {
