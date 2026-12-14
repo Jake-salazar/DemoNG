@@ -134,7 +134,7 @@
     var r = records.filter(function (x) { return x.id === row.getAttribute("data-id"); })[0]; if (!r) return;
     current = r; lastRow = row.getAttribute("data-id");
     $("[data-d-ref]").textContent = r.ref + " · " + (TYPE[r.type] || r.type) + (r.data.sample ? " · Sample" : "");
-    $("[data-d-title]").textContent = who(r);
+    $("[data-d-title]").innerHTML = esc(who(r)) + (r.data.sample ? ' <span class="sample">Sample</span>' : "");
     var html = "<dt>Received</dt><dd>" + esc(fullWhen(r.createdAt)) + "</dd>";
     ORDER.concat(Object.keys(r.data).filter(function (k) { return ORDER.indexOf(k) < 0 && k !== "sample"; })).forEach(function (k) {
       var v = r.data[k]; if (v === undefined || v === "" || v === null) return;
@@ -148,7 +148,7 @@
     }
     $("[data-d-fields]").innerHTML = html;
     $("#d-status").value = r.status; $("#d-note").value = r.note || "";
-    $("[data-d-reply]").innerHTML = r.data.email ? '<span class="label" style="color:var(--on-light-muted)">Reply</span><a class="btn btn--line btn--sm" style="width:fit-content;margin-top:.35rem" href="mailto:' + esc(r.data.email) + "?subject=" + encodeURIComponent("Re: your message to Golden Hero (" + r.ref + ")") + '">Write an email</a>' : "";
+    $("[data-d-reply]").innerHTML = r.data.email ? '<span class="sub">Reply</span><a class="btn btn--line btn--sm" style="width:fit-content;margin-top:.35rem" href="mailto:' + esc(r.data.email) + "?subject=" + encodeURIComponent("Re: your message to Golden Hero (" + r.ref + ")") + '">Write an email</a>' : "";
     dlg.showModal();
   });
   dlg.addEventListener("click", function (e) {
@@ -192,11 +192,11 @@
 
   /* ---------- samples ---------- */
   var SAMPLES = [
-    ["enquiry", { name: "Sample: Alex Wong", company: "Harbour Lane Trading (sample)", email: "alex.wong@example.com", phone: "+852 5550 0101", message: "We are launching a new product line in Q2 and need help with positioning and lead generation.", consent: true }],
-    ["assessment", { name: "Sample: Priya Nair", company: "Kowloon Freight Partners (sample)", email: "priya.nair@example.com", areas: ["Sales Strategy", "Sales Process"], size: "51 to 250 people", timeline: "This quarter", challenge: "Pipeline forecasts are off by a wide margin every month.", date: new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10), slot: "14:00 to 14:30", consent: true }],
-    ["application", { name: "Sample: Daniel", surname: "Cheung", email: "daniel.cheung@example.com", phone: "+852 5550 0102", role: "Market Research Analyst", message: "Six years in consumer research across Hong Kong and Singapore.", consent: true }],
-    ["enquiry", { name: "Sample: Mei Lin Tan", company: "Lantern Foods (sample)", email: "meilin@example.com", message: "Could you review how our sales and marketing teams hand leads over?", consent: true }],
-    ["application", { name: "Sample: Sofia", surname: "Marques", email: "sofia.marques@example.com", phone: "+852 5550 0103", role: "Consultant / Sr. Consultant", message: "", consent: true }]
+    ["enquiry", { name: "Alex Wong", company: "Harbour Lane Trading (sample)", email: "alex.wong@example.com", phone: "+852 5550 0101", message: "We are launching a new product line in Q2 and need help with positioning and lead generation.", consent: true }],
+    ["assessment", { name: "Priya Nair", company: "Kowloon Freight Partners (sample)", email: "priya.nair@example.com", areas: ["Sales Strategy", "Sales Process"], size: "51 to 250 people", timeline: "This quarter", challenge: "Pipeline forecasts are off by a wide margin every month.", date: new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10), slot: "14:00 to 14:30", consent: true }],
+    ["application", { name: "Daniel", surname: "Cheung", email: "daniel.cheung@example.com", phone: "+852 5550 0102", role: "Market Research Analyst", message: "Six years in consumer research across Hong Kong and Singapore.", consent: true }],
+    ["enquiry", { name: "Mei Lin Tan", company: "Lantern Foods (sample)", email: "meilin@example.com", message: "Could you review how our sales and marketing teams hand leads over?", consent: true }],
+    ["application", { name: "Sofia", surname: "Marques", email: "sofia.marques@example.com", phone: "+852 5550 0103", role: "Consultant / Sr. Consultant", message: "", consent: true }]
   ];
   doc.addEventListener("click", function (e) {
     if (!e.target.closest("[data-samples]")) return;

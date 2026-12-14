@@ -256,65 +256,37 @@
   }
   $$("form[data-form]").forEach(bindForm);
 
-  /* ---------- scroll: progress, ring, method rail ---------- */
-  var progress = $("[data-progress]"), ringOuter = $("[data-ring-outer]"), ringTicks = $("[data-ring-ticks]"), method = $("[data-method]");
+  /* ---------- scroll: monogram opens, strip slides, method rail fills ---------- */
+  var ringL = $("[data-ring-l]"), ringR = $("[data-ring-r]"), strip = $("[data-ticker]"), method = $("[data-method]");
   var ticking = false;
   function onScroll() {
     ticking = false;
-    var y = window.scrollY, max = root.scrollHeight - innerHeight;
-    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
-    if (!reduced) {
-      if (ringOuter && y < innerHeight * 1.5) {
-        ringOuter.style.transform = "rotate(" + (y * 0.06).toFixed(2) + "deg)";
-        ringTicks.style.transform = "rotate(" + (-y * 0.03).toFixed(2) + "deg)";
+    if (reduced) return;
+    var y = window.scrollY;
+    if (ringL && y < innerHeight * 1.6) {
+      var open = Math.min(14, y * 0.022); /* the gap in the logo widens as the hero leaves */
+      ringL.style.transform = "translateX(" + (-open).toFixed(2) + "px)";
+      ringR.style.transform = "translateX(" + open.toFixed(2) + "px)";
+    }
+    if (strip) {
+      var sr = strip.parentNode.getBoundingClientRect();
+      if (sr.bottom > 0 && sr.top < innerHeight) {
+        var travel = Math.max(0, strip.scrollWidth - innerWidth);
+        var t = 1 - (sr.top + sr.height) / (innerHeight + sr.height);
+        strip.style.transform = "translateX(" + (-travel * Math.max(0, Math.min(1, t)) * 0.85).toFixed(1) + "px)";
       }
-      if (method) {
-        var r = method.getBoundingClientRect();
-        var p = Math.max(0, Math.min(1, (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.25)));
-        method.style.setProperty("--p", p.toFixed(3));
-        var steps = $$(".step", method);
-        steps.forEach(function (s, i) { s.classList.toggle("is-on", p >= (i / steps.length) + 0.02); });
-      }
+    }
+    if (method) {
+      var r = method.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.25)));
+      method.style.setProperty("--p", p.toFixed(3));
+      var steps = $$(".step", method);
+      steps.forEach(function (s, i) { s.classList.toggle("is-on", p >= (i / steps.length) + 0.02); });
     }
   }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", onScroll);
   if (reduced) $$(".step").forEach(function (s) { s.classList.add("is-on"); });
-
-  /* ---------- hero ring: ticks and bars ---------- */
-  var NS = "http://www.w3.org/2000/svg";
-  if (ringTicks) {
-    for (var i = 0; i < 72; i++) {
-      var a = (i / 72) * Math.PI * 2, long = i % 6 === 0, r1 = 246, r2 = long ? 262 : 254;
-      var l = doc.createElementNS(NS, "line");
-      l.setAttribute("x1", (300 + Math.cos(a) * r1).toFixed(1)); l.setAttribute("y1", (300 + Math.sin(a) * r1).toFixed(1));
-      l.setAttribute("x2", (300 + Math.cos(a) * r2).toFixed(1)); l.setAttribute("y2", (300 + Math.sin(a) * r2).toFixed(1));
-      ringTicks.appendChild(l);
-    }
-  }
-  var bars = $("[data-ring-bars]");
-  if (bars) {
-    var hts = [60, 72, 66, 92, 110, 104, 138, 160, 152, 196, 232, 224, 278, 330, 372, 420];
-    hts.forEach(function (h, i) {
-      var b = doc.createElementNS(NS, "rect");
-      b.setAttribute("x", 78 + i * 28.5); b.setAttribute("width", 9);
-      b.setAttribute("y", 540 - h); b.setAttribute("height", h);
-      b.setAttribute("opacity", (0.16 + i * 0.035).toFixed(2));
-      if (!reduced) {
-        b.style.transformBox = "fill-box"; b.style.transformOrigin = "50% 100%";
-        b.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 1100, delay: 350 + i * 55, easing: "cubic-bezier(.2,.7,.1,1)", fill: "backwards" });
-      }
-      bars.appendChild(b);
-    });
-    var line = $("[data-ring-line]"), dot = $("[data-ring-dot]");
-    if (line && !reduced && line.getTotalLength) {
-      var len = line.getTotalLength();
-      line.style.strokeDasharray = len;
-      line.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1800, delay: 700, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" });
-      dot.animate([{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "scale(1)" }], { duration: 400, delay: 2400, fill: "backwards" });
-      dot.style.transformBox = "fill-box"; dot.style.transformOrigin = "center";
-    }
-  }
 
   /* ---------- reveals, services index, nav state ---------- */
   if ("IntersectionObserver" in window) {
@@ -329,7 +301,10 @@
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
           var n = en.target.getAttribute("data-service");
-          num.textContent = n;
+          if (num.textContent !== n) {
+            num.innerHTML = "<b>" + n + "</b>";
+            if (!reduced && num.firstChild.animate) num.firstChild.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.7,.1,1)" });
+          }
           toc.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
         });
       }, { rootMargin: "-40% 0px -55% 0px" });
