@@ -242,9 +242,6 @@ dialog::backdrop { background: rgba(10, 9, 8, 0.72); }
 .service { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem 2rem; padding-block: clamp(2rem, 4vw, 3.25rem); border-bottom: 1px solid var(--line-light); }
 .service:last-child { border-bottom-color: var(--on-light); }
 .service__fig { width: 7.5rem; height: 7.5rem; color: var(--on-light); }
-.service__fig .g { stroke: var(--gold); }
-.service__fig .r { transform-origin: 50px 50px; transition: transform 1.2s var(--ease); }
-.service:hover .service__fig .r { transform: rotate(180deg); }
 .service__kicker { font-size: 0.875rem; font-weight: 600; color: var(--on-light-muted); display: flex; gap: 0.6rem; align-items: baseline; }
 .service__kicker .label { color: var(--gold-deep); }
 .service h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.625rem, 3vw, 2.5rem); line-height: 1.04; letter-spacing: -0.03em; margin-top: 0.4rem; }
@@ -515,9 +512,22 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 @keyframes lineup { to { clip-path: inset(-0.1em -0.1em -0.25em -0.1em); transform: none; } }
 .js-anim .hero__ring svg { animation: mark-in 1.6s var(--ease) both; }
 @keyframes mark-in { from { opacity: 0; transform: scale(0.94) rotate(-25deg); } }
-/* each service mark draws its arc when it scrolls into view */
-.js-anim .service__fig .g { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) 0.15s; }
-.js-anim .service.is-in .service__fig .g { stroke-dashoffset: 0; }
+/* service icons: drawn by scroll. --p runs 0 to 1 as the icon comes up the screen, --q keeps counting for the gears */
+.service__fig { --p: 1; --q: 0; fill: none; stroke: currentColor; stroke-width: 2; overflow: visible; }
+.service__fig .au { stroke: var(--gold); }
+.service__fig .af { fill: var(--gold); stroke: none; }
+.service__fig .faint { stroke-width: 1; opacity: 0.22; }
+.service__fig .dr { stroke-dasharray: 1 3; stroke-dashoffset: calc((1 - clamp(0, (var(--p) - var(--a, 0)) * var(--k, 2.6), 1)) * 1.06px); }
+.service__fig .fd { opacity: clamp(0, (var(--p) - var(--a, 0)) * var(--k, 2.6), 1); }
+.service__fig .tilt { transform-origin: 36px 50px; transform: rotate(calc(-14deg + var(--p) * 8deg)); }
+.service__fig .fly { --t: clamp(0, (var(--p) - 0.3) * 2.2, 1); opacity: clamp(0, (var(--p) - 0.3) * 6, 1); transform: translate(calc((1 - var(--t)) * 30px), calc((1 - var(--t)) * -30px)); }
+.service__fig .join { --t: clamp(0, (var(--p) - var(--a, 0)) * var(--k, 2.6), 1); opacity: var(--t); }
+.service__fig .join--l { transform: translateX(calc((1 - var(--t)) * -12px)); }
+.service__fig .join--r { transform: translateX(calc((1 - var(--t)) * 12px)); }
+.service__fig .cog--big { transform: rotate(calc(var(--q) * 150deg)); }
+.service__fig .cog--small { transform: rotate(calc(var(--q) * -214.29deg)); }
+.js-anim .service__fig { --p: 0; }
+.js-anim .service__fig * { transition: transform 0.3s ease-out, stroke-dashoffset 0.3s ease-out, opacity 0.3s ease-out; }
 
 /* reading progress along the bottom edge of the header */
 .header .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(0); pointer-events: none; }
@@ -528,15 +538,13 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ring-dial { transform-origin: 50px 50px; opacity: 0.5; animation: spin 140s linear infinite reverse; }
 .motion-off .ring-dial { animation-play-state: paused; }
 .hero__ring { translate: var(--px, 0px) var(--py, 0px); transition: translate 1.4s var(--ease); }
-/* services: title rises, points follow, and the mark of the one being read keeps turning */
+/* services: title rises and the points follow */
 .js-anim .service h3 { clip-path: inset(0 0 100% 0); transform: translateY(0.4em); transition: clip-path 0.8s var(--ease) 0.05s, transform 0.8s var(--ease) 0.05s; }
 .js-anim .service.is-in h3 { clip-path: inset(-0.2em -0.1em -0.3em -0.1em); transform: none; }
 .js-anim .service li { opacity: 0; transform: translateX(-0.75rem); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: 0.3s; }
 .js-anim .service li:nth-child(2) { transition-delay: 0.39s; }
 .js-anim .service li:nth-child(3) { transition-delay: 0.48s; }
 .js-anim .service.is-in li { opacity: 1; transform: none; }
-.service.is-active .service__fig .r { animation: spin 48s linear infinite; }
-.motion-off .service.is-active .service__fig .r { animation-play-state: paused; }
 /* rows that arrive one after another */
 .js-anim [data-stagger] > * { opacity: 0; transform: translateY(1.25rem); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 .js-anim [data-stagger] > :nth-child(2) { transition-delay: 0.08s; }

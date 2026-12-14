@@ -321,6 +321,7 @@
     root.classList.toggle("motion-off", !on);
     motionBtns.forEach(function (b) { b.setAttribute("aria-pressed", on ? "false" : "true"); b.textContent = on ? "Pause motion" : "Play motion"; });
     try { localStorage.setItem(MK, on ? "on" : "off"); } catch (e) {}
+    if (window.GHReady) onScroll();
   }
   if (motionBtns.length && !reduced) {
     setMotion(motionOn);
@@ -351,6 +352,7 @@
     q.classList.add("words");
   });
 
+  var figs = $$(".service__fig");
   var ticking = false, progress = $("[data-progress]"), brandRing = $(".header .brand__ring");
   function onScroll() {
     ticking = false;
@@ -358,6 +360,15 @@
     var y = window.scrollY;
     if (progress) progress.style.transform = "scaleX(" + Math.min(1, y / Math.max(1, doc.documentElement.scrollHeight - innerHeight)).toFixed(4) + ")";
     if (brandRing && motionOn) brandRing.style.setProperty("--sr", (y * 0.12).toFixed(1) + "deg");
+    /* service icons: --p draws the icon as it comes up the screen, --q keeps counting so the gears keep turning */
+    figs.forEach(function (f) {
+      if (!motionOn) { f.style.setProperty("--p", "1"); return; }
+      var r = f.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      var q = (innerHeight - r.top) / innerHeight;
+      f.style.setProperty("--q", q.toFixed(3));
+      f.style.setProperty("--p", Math.max(0, Math.min(1, (q - 0.12) / 0.45)).toFixed(3));
+    });
     if (ringSpin && motionOn && y < innerHeight * 1.8) ringSpin.style.transform = "rotate(" + (y * 0.12).toFixed(2) + "deg)";
     if (method) {
       var r = method.getBoundingClientRect();
@@ -389,7 +400,6 @@
             if (!reduced && num.firstChild.animate) num.firstChild.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.7,.1,1)" });
           }
           toc.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
-          $$("[data-service]").forEach(function (sv) { sv.classList.toggle("is-active", sv === en.target); });
         });
       }, { rootMargin: "-40% 0px -55% 0px" });
       $$("[data-service]").forEach(function (s) { so.observe(s); });
