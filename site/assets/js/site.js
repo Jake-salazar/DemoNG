@@ -43,9 +43,9 @@
       '<option value="">Choose a role</option>' + ROLES.map(function (r) { return "<option>" + esc(r) + "</option>"; }).join("") + '</select></div>' +
       '<div class="field field--full"><label for="' + p + '-message">Message <span class="opt">(optional)</span></label><textarea class="input" id="' + p + '-message" name="message" rows="4" maxlength="3000"></textarea></div>' +
       '<div class="field field--full"><span class="label" id="' + p + '-cv-l" style="color:var(--on-light-muted)">Upload your CV</span>' +
-      '<div class="file"><input type="file" id="' + p + '-cv" name="cv" accept=".pdf,.doc,.docx,.rtf,.txt" required data-label="CV" data-max-mb="5" aria-labelledby="' + p + '-cv-l">' +
-      '<label class="btn btn--line btn--sm" for="' + p + '-cv">Choose file</label><span data-file-name>PDF or Word, up to 5 MB</span></div></div>' +
-      '<label class="check"><input type="checkbox" name="consent" id="' + p + '-consent" required data-label="consent"><span>I have read and agree with Golden Hero Ltd\'s <a href="' + ROOT + 'privacy-policy/" target="_blank" rel="noopener">privacy policy</a> and <a href="' + ROOT + 'terms-of-use/" target="_blank" rel="noopener">terms of use</a>.</span></label>' +
+      '<div class="file"><input type="file" id="' + p + '-cv" name="cv" accept=".pdf,.doc,.docx,.rtf,.txt" required data-label="CV" data-max-mb="5" aria-labelledby="' + p + '-cv-l ' + p + '-cv-btn" aria-describedby="' + p + '-cv-hint">' +
+      '<label class="btn btn--line btn--sm" id="' + p + '-cv-btn" for="' + p + '-cv">Choose file</label><span id="' + p + '-cv-hint" data-file-name>PDF or Word, up to 5 MB</span></div></div>' +
+      '<div class="check"><input type="checkbox" name="consent" id="' + p + '-consent" required data-label="consent"><label for="' + p + '-consent">I have read and agree with Golden Hero Ltd\'s <a href="' + ROOT + 'privacy-policy/" target="_blank" rel="noopener">privacy policy</a> and <a href="' + ROOT + 'terms-of-use/" target="_blank" rel="noopener">terms of use</a>.</label></div>' +
       '<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<div class="form__foot"><small>Your CV is used only to evaluate your application.</small>' +
       '<button class="btn btn--ink" type="submit">Send your application <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>' +
@@ -86,7 +86,16 @@
       return;
     }
     var closer = e.target.closest("[data-close]");
-    if (closer) { var d = closer.closest("dialog"); if (d) d.close(); return; }
+    if (closer) {
+      var d = closer.closest("dialog"), hash = closer.tagName === "A" && closer.hash;
+      if (hash) lastTrigger = null; /* a menu link: focus goes to the section, not back to the menu button */
+      if (d) d.close();
+      if (hash) {
+        var target = doc.getElementById(hash.slice(1));
+        if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
+      }
+      return;
+    }
     if (e.target.tagName === "DIALOG" && e.target.classList.contains("dialog")) e.target.close(); /* backdrop click */
   });
   $$("dialog").forEach(function (d) {
@@ -102,12 +111,24 @@
   function saveConsent(c) {
     c.savedAt = new Date().toISOString();
     try { localStorage.setItem(CK, JSON.stringify(c)); } catch (e) {}
-    var b = $("[data-cookie-banner]"); if (b) b.hidden = true;
+    var b = $("[data-cookie-banner]"), wasOpen = b && !b.hidden;
+    if (wasOpen && lastTrigger && b.contains(lastTrigger)) lastTrigger = null;
     var d = doc.getElementById("dlg-cookie-prefs"); if (d && d.open) d.close();
+    if (b) b.hidden = true;
+    reserveForBanner();
+    if (wasOpen && (doc.activeElement === doc.body || b.contains(doc.activeElement))) {
+      var m = doc.getElementById("main"); if (m) { m.tabIndex = -1; m.focus({ preventScroll: true }); }
+    }
     toast("Cookie choice saved. You can change it from the footer.");
   }
   var banner = $("[data-cookie-banner]");
-  if (banner && !readConsent()) setTimeout(function () { banner.hidden = false; }, 900);
+  /* keep the fixed banner from covering whatever has keyboard focus */
+  function reserveForBanner() {
+    if (banner && !banner.hidden) root.style.setProperty("--cookie-h", (banner.offsetHeight + 16) + "px");
+    else root.style.removeProperty("--cookie-h");
+  }
+  if (banner && !readConsent()) setTimeout(function () { banner.hidden = false; reserveForBanner(); }, 900);
+  addEventListener("resize", reserveForBanner);
   doc.addEventListener("click", function (e) {
     var b = e.target.closest("[data-cookie]"); if (!b) return;
     var all = b.getAttribute("data-cookie") === "all";
@@ -192,7 +213,8 @@
     });
     form.addEventListener("focusout", function (e) {
       var t = e.target;
-      if (t.matches && t.matches("input, select, textarea") && t.name !== "areas" && t.name !== "website" && (t.value || t.hasAttribute("aria-invalid"))) check(t);
+      /* wait a beat: showing or clearing a message shifts the layout, which would otherwise swallow the click that caused the blur */
+      if (t.matches && t.matches("input, select, textarea") && t.type !== "checkbox" && t.type !== "file" && t.name !== "website" && (t.value || t.hasAttribute("aria-invalid"))) setTimeout(function () { check(t); }, 250);
     });
     form.addEventListener("change", function (e) {
       var t = e.target;
@@ -225,7 +247,9 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!validate(panels.length ? panels[step] : form)) return;
-      if (form.website && form.website.value) return; /* honeypot */
+      if (form.website && form.website.value) { /* honeypot */
+        toast("We could not send that. Email info@golden-hero.com instead.", true); return;
+      }
       var btn = $('button[type="submit"]', form), old = btn.innerHTML;
       btn.disabled = true; btn.textContent = "Sending…";
       var fileInput = $('input[type="file"]', form);
@@ -256,26 +280,48 @@
   }
   $$("form[data-form]").forEach(bindForm);
 
-  /* ---------- scroll: monogram opens, strip slides, method rail fills ---------- */
-  var ringL = $("[data-ring-l]"), ringR = $("[data-ring-r]"), strip = $("[data-ticker]"), method = $("[data-method]");
+  /* ---------- motion: spinning ring, drifting strip, method rail ---------- */
+  var ringSpin = $("[data-ring-spin]"), strip = $("[data-ticker]"), method = $("[data-method]"), motionBtn = $("[data-motion]");
+  var MK = "gh.motion", motionOn = true;
+  try { motionOn = localStorage.getItem(MK) !== "off"; } catch (e) {}
+
+  /* the strip: content is doubled so it can loop; base drift plus a push from scrolling */
+  var stripX = 0, period = 0, stripSeen = false, lastY = window.scrollY, lastT = 0;
+  if (strip && !reduced) {
+    strip.innerHTML += strip.innerHTML;
+    var measure = function () { period = (strip.scrollWidth + parseFloat(getComputedStyle(strip).columnGap || 0)) / 2; };
+    measure(); addEventListener("resize", measure);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { stripSeen = en[0].isIntersecting; }).observe(strip.parentNode); else stripSeen = true;
+    var frame = function (t) {
+      var dt = Math.min(64, t - (lastT || t)), dy = window.scrollY - lastY;
+      lastT = t; lastY = window.scrollY;
+      if (motionOn && stripSeen && period) {
+        stripX = (((stripX + dt * 0.04 + dy * 0.7) % period) + period) % period;
+        strip.style.transform = "translate3d(" + (-stripX).toFixed(1) + "px,0,0)";
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  function setMotion(on) {
+    motionOn = on;
+    root.classList.toggle("motion-off", !on);
+    if (motionBtn) { motionBtn.setAttribute("aria-pressed", on ? "false" : "true"); motionBtn.textContent = on ? "Pause motion" : "Play motion"; }
+    try { localStorage.setItem(MK, on ? "on" : "off"); } catch (e) {}
+  }
+  if (motionBtn && !reduced) {
+    motionBtn.hidden = false;
+    setMotion(motionOn);
+    motionBtn.addEventListener("click", function () { setMotion(!motionOn); });
+  }
+
   var ticking = false;
   function onScroll() {
     ticking = false;
     if (reduced) return;
     var y = window.scrollY;
-    if (ringL && y < innerHeight * 1.6) {
-      var open = Math.min(14, y * 0.022); /* the gap in the logo widens as the hero leaves */
-      ringL.style.transform = "translateX(" + (-open).toFixed(2) + "px)";
-      ringR.style.transform = "translateX(" + open.toFixed(2) + "px)";
-    }
-    if (strip) {
-      var sr = strip.parentNode.getBoundingClientRect();
-      if (sr.bottom > 0 && sr.top < innerHeight) {
-        var travel = Math.max(0, strip.scrollWidth - innerWidth);
-        var t = 1 - (sr.top + sr.height) / (innerHeight + sr.height);
-        strip.style.transform = "translateX(" + (-travel * Math.max(0, Math.min(1, t)) * 0.85).toFixed(1) + "px)";
-      }
-    }
+    if (ringSpin && motionOn && y < innerHeight * 1.8) ringSpin.style.transform = "rotate(" + (y * 0.12).toFixed(2) + "deg)";
     if (method) {
       var r = method.getBoundingClientRect();
       var p = Math.max(0, Math.min(1, (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.25)));
@@ -293,7 +339,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
-    $$("[data-reveal]").forEach(function (el) { io.observe(el); });
+    $$("[data-reveal], .service").forEach(function (el) { io.observe(el); });
 
     var num = $("[data-service-num]"), toc = $$(".services__toc a");
     if (num) {
@@ -322,7 +368,7 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("main section[id]").forEach(function (s) { no.observe(s); });
   } else {
-    $$("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); });
+    $$("[data-reveal], .service").forEach(function (el) { el.classList.add("is-in"); });
   }
 
   window.GHReady = true;

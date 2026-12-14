@@ -24,9 +24,9 @@
 <main class="gate" data-gate>
   <svg class="gate__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#gh-mark"/></svg>
   <div class="gate__card">
-    <a class="brand" href="../" aria-label="Golden Hero Ltd, back to the website">
+    <a class="brand" href="../">
       <svg aria-hidden="true"><use href="#gh-mark"/></svg>
-      <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span>
+      <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span><span class="vh">, back to the website</span>
     </a>
     <h1>Sign in to the inbox</h1>
     <p>Every enquiry, assessment request and job application from the website lands here.</p>
@@ -46,9 +46,9 @@
 <!-- App -->
 <div class="app" data-app hidden>
   <header class="bar">
-    <a class="brand" href="../" aria-label="Golden Hero Ltd, back to the website">
+    <a class="brand" href="../">
       <svg aria-hidden="true"><use href="#gh-mark"/></svg>
-      <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span>
+      <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span><span class="vh">, back to the website</span>
     </a>
     <span class="bar__sp"></span>
     <a class="btn btn--ghost btn--sm" href="../">View website</a>
@@ -79,7 +79,7 @@
       <div class="main__head">
         <div>
           <span class="sub" data-today></span>
-          <h1>Inbox</h1>
+          <h1 tabindex="-1" data-inbox-title>Inbox</h1>
         </div>
         <div class="tools">
           <button class="btn btn--line btn--sm" type="button" data-refresh>Refresh</button>
@@ -95,7 +95,9 @@
         <span class="search__count" data-showing aria-live="polite"></span>
       </div>
 
-      <div class="list" data-list role="list"></div>
+      <div class="list__head" data-list-head aria-hidden="true" hidden><span>Reference</span><span>Type</span><span>From</span><span>About</span><span>Status</span></div>
+      <ul class="list" data-list></ul>
+      <p class="nomatch" data-nomatch hidden>No entries match these filters. Clear the search or pick another filter.</p>
 
       <div class="empty" data-empty hidden>
         <h2>Nothing here yet</h2>
@@ -137,6 +139,10 @@
     <div class="panel__nav">
       <button class="btn btn--line btn--sm danger" type="button" data-d-delete>Delete entry</button>
       <button class="btn btn--ink" type="button" data-d-save>Save changes</button>
+    </div>
+    <div class="confirm" data-d-confirm hidden>
+      <p role="alert" data-d-confirm-text></p>
+      <div class="tools"><button class="btn btn--sm danger" type="button" data-d-yes>Yes, delete</button><button class="btn btn--line btn--sm" type="button" data-d-no>Cancel</button></div>
     </div>
   </div>
 </dialog>

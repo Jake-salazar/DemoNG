@@ -7,8 +7,8 @@
     <div class="hero__ring" aria-hidden="true">
       <svg viewBox="0 0 600 600">
         <g transform="scale(6)" fill="none" stroke="url(#gh-gold)">
-          <g data-ring-l><path stroke-width="4" d="M47.8 4.05A46 46 0 0 0 47.8 95.95"/><path stroke-width="7.4" d="M47.9 28.1H40.4A18.3 18.3 0 0 0 22.1 46.4V53.9A18.3 18.3 0 0 0 40.4 72.2H44.3V50.2H33.3"/></g>
-          <g data-ring-r><path stroke-width="4" d="M52.2 4.05A46 46 0 0 1 52.2 95.95"/><path stroke-width="7.4" d="M73.8 24.3V76M51.9 50.2H73.8"/></g>
+          <g data-ring-spin><g class="ring-auto" stroke-width="4"><path d="M47.8 4.05A46 46 0 0 0 47.8 95.95"/><path d="M52.2 4.05A46 46 0 0 1 52.2 95.95"/></g></g>
+          <path stroke-width="7.4" d="M47.9 28.1H40.4A18.3 18.3 0 0 0 22.1 46.4V53.9A18.3 18.3 0 0 0 40.4 72.2H44.3V50.2H33.3M73.8 24.3V76M51.9 50.2H73.8"/>
         </g>
       </svg>
     </div>
@@ -30,10 +30,11 @@
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track" data-ticker>
-    <span>New product launches</span><span>Lead generation</span><span>Competitor research</span><span>Segmentation &amp; targeting</span><span>Strategic positioning</span><span>Pipeline forecasting</span><span>KPI reporting</span><span>Sales &amp; marketing alignment</span><span>Channel strategies</span><span>New product launches</span><span>Lead generation</span>
+<div class="ticker">
+  <div class="ticker__track" data-ticker aria-hidden="true">
+    <span>New product launches</span><span>Lead generation</span><span>Competitor research</span><span>Segmentation &amp; targeting</span><span>Strategic positioning</span><span>Pipeline forecasting</span><span>KPI reporting</span><span>Channel strategies</span>
   </div>
+  <button class="motion-btn" type="button" data-motion aria-pressed="false" hidden>Pause motion</button>
 </div>
 
 <section class="section paper" id="services" aria-labelledby="services-title">
@@ -59,7 +60,7 @@
 
       <div class="services__list">
         <article class="service" id="s1" data-service="01">
-          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" stroke-width="9" d="M50.00 21.00A29 29 0 0 1 75.11 35.50"/></svg>
+          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="r" d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" pathLength="1" stroke-width="9" d="M50.00 21.00A29 29 0 0 1 75.11 35.50"/></svg>
           <div>
             <p class="service__kicker"><span class="label">01</span> Marketing</p>
             <h3>Marketing Consulting</h3>
@@ -70,7 +71,7 @@
         </article>
 
         <article class="service" id="s2" data-service="02">
-          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" stroke-width="9" d="M50.00 21.00A29 29 0 0 1 75.11 64.50"/></svg>
+          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="r" d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" pathLength="1" stroke-width="9" d="M50.00 21.00A29 29 0 0 1 75.11 64.50"/></svg>
           <div>
             <p class="service__kicker"><span class="label">02</span> Marketing</p>
             <h3>Marketing Development Services</h3>
@@ -81,7 +82,7 @@
         </article>
 
         <article class="service" id="s3" data-service="03">
-          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" stroke-width="9" d="M50.00 21.00A29 29 0 0 1 50.00 79.00"/></svg>
+          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="r" d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" pathLength="1" stroke-width="9" d="M50.00 21.00A29 29 0 0 1 50.00 79.00"/></svg>
           <div>
             <p class="service__kicker"><span class="label">03</span> Sales</p>
             <h3>Sales Strategy Consultancy</h3>
@@ -92,7 +93,7 @@
         </article>
 
         <article class="service" id="s4" data-service="04">
-          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" stroke-width="9" d="M50.00 21.00A29 29 0 1 1 24.89 64.50"/></svg>
+          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="r" d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" pathLength="1" stroke-width="9" d="M50.00 21.00A29 29 0 1 1 24.89 64.50"/></svg>
           <div>
             <p class="service__kicker"><span class="label">04</span> Sales</p>
             <h3>Sales Process</h3>
@@ -103,7 +104,7 @@
         </article>
 
         <article class="service" id="s5" data-service="05">
-          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" stroke-width="9" d="M50.00 21.00A29 29 0 1 1 24.89 35.50"/></svg>
+          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="r" d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><path class="g" pathLength="1" stroke-width="9" d="M50.00 21.00A29 29 0 1 1 24.89 35.50"/></svg>
           <div>
             <p class="service__kicker"><span class="label">05</span> Sales</p>
             <h3>Business Development in Sales</h3>
@@ -114,7 +115,7 @@
         </article>
 
         <article class="service" id="s6" data-service="06">
-          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><circle class="g" cx="50" cy="50" r="29" stroke-width="9"/></svg>
+          <svg class="service__fig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="r" d="M48 4.04A46 46 0 0 0 48 95.96M52 4.04A46 46 0 0 1 52 95.96"/><circle class="g" pathLength="1" cx="50" cy="50" r="29" stroke-width="9" transform="rotate(-90 50 50)"/></svg>
           <div>
             <p class="service__kicker"><span class="label">06</span> Sales</p>
             <h3>Sales Support</h3>
@@ -248,7 +249,7 @@
           <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" required data-label="email address"></div>
           <div class="field"><label for="c-phone">Phone <span class="opt">(optional)</span></label><input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field field--full"><label for="c-message">Message</label><textarea class="input" id="c-message" name="message" rows="4" required maxlength="3000" data-label="message"></textarea></div>
-          <label class="check"><input type="checkbox" name="consent" id="c-consent" required data-label="consent"><span>I have read and agree with Golden Hero Ltd&rsquo;s <a href="privacy-policy/">privacy policy</a> and <a href="terms-of-use/">terms of use</a>.</span></label>
+          <div class="check"><input type="checkbox" name="consent" id="c-consent" required data-label="consent"><label for="c-consent">I have read and agree with Golden Hero Ltd&rsquo;s <a href="privacy-policy/">privacy policy</a> and <a href="terms-of-use/">terms of use</a>.</label></div>
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="form__foot">
             <small>One of our colleagues will get back to you as soon as possible.</small>
