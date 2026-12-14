@@ -1,0 +1,12 @@
+{
+  "name": "golden-hero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Redesign concept for golden-hero.com: static front end plus a small Node back office.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server/server.js",
+    "dev": "node build.mjs && node server/server.js"
+  },
+  "engines": { "node": ">=18" }
+}

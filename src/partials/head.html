@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-root="{{root}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141312">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+<script>
+(function (d) {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    d.classList.add("js-anim");
+    setTimeout(function () { if (!window.GHReady) d.classList.remove("js-anim"); }, 3000);
+  }
+})(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gh-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c79a52"/><stop offset=".45" stop-color="#f6e2a8"/><stop offset="1" stop-color="#c0903f"/>
+    </linearGradient>
+    <symbol id="gh-mark" viewBox="0 0 100 100">
+      <g fill="none" stroke="url(#gh-gold)">
+        <path stroke-width="4" d="M47.8 4.05A46 46 0 0 0 47.8 95.95M52.2 4.05A46 46 0 0 1 52.2 95.95"/>
+        <path stroke-width="7.4" d="M47.9 28.1H40.4A18.3 18.3 0 0 0 22.1 46.4V53.9A18.3 18.3 0 0 0 40.4 72.2H44.3V50.2H33.3M73.8 24.3V76M51.9 50.2H73.8"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  </defs>
+</svg>

@@ -1,0 +1,150 @@
+
+<!-- Mobile menu -->
+<dialog class="menu" id="dlg-menu" aria-label="Menu">
+  <div class="menu__top">
+    <a class="brand" href="{{root}}" aria-label="Golden Hero Ltd, home">
+      <svg aria-hidden="true"><use href="#gh-mark"/></svg>
+      <span class="brand__name"><b>GOLDEN HERO</b><span>LTD &middot; HONG KONG</span></span>
+    </a>
+    <button class="close-btn" type="button" data-close aria-label="Close menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="menu__links" aria-label="Mobile">
+    <a href="{{home}}#services" data-close><small>01</small>Services</a>
+    <a href="{{home}}#method" data-close><small>02</small>Method</a>
+    <a href="{{home}}#careers" data-close><small>03</small>Careers</a>
+    <a href="{{home}}#contact" data-close><small>04</small>Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <span class="clock label"><i aria-hidden="true"></i>Hong Kong &middot; HKT <time data-hk-clock>--:--</time></span>
+    <button class="btn" type="button" data-open="assessment">Book a free assessment <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+</dialog>
+
+<!-- Free assessment -->
+<dialog class="dialog on-light" id="dlg-assessment" aria-labelledby="as-title">
+  <div class="dialog__head">
+    <div>
+      <span class="label">Free assessment</span>
+      <h2 id="as-title">Tell us where growth is stuck</h2>
+    </div>
+    <button class="close-btn" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="dialog__body">
+    <form data-form="assessment" data-steps novalidate>
+      <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
+      <p class="label" data-step-label style="margin-bottom:1rem;color:var(--on-light-muted)">Step 1 of 3</p>
+
+      <fieldset class="panel" data-panel>
+        <legend class="vh">What should we look at?</legend>
+        <h3 aria-hidden="true">What should we look at?</h3>
+        <p>Pick as many as apply. We will shape the first call around them.</p>
+        <div class="chips" data-require-one="Pick at least one area.">
+          <label class="chip"><input type="checkbox" name="areas" value="Marketing Consulting"><span>Marketing Consulting</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Marketing Development"><span>Marketing Development</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Sales Strategy"><span>Sales Strategy</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Sales Process"><span>Sales Process</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Business Development"><span>Business Development</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Sales Support"><span>Sales Support</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+        <p class="err" data-group-err role="alert" style="margin:1rem 0 0"></p>
+        <div class="panel__nav"><span></span><button class="btn btn--ink" type="button" data-next>Next <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </fieldset>
+
+      <fieldset class="panel" data-panel hidden>
+        <legend class="vh">About your company</legend>
+        <h3 aria-hidden="true">About your company</h3>
+        <p>Rough answers are fine.</p>
+        <div class="form">
+          <div class="field">
+            <label for="as-size">Company size</label>
+            <select class="input" id="as-size" name="size" required data-label="company size">
+              <option value="">Choose one</option>
+              <option>1 to 10 people</option><option>11 to 50 people</option><option>51 to 250 people</option><option>More than 250 people</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="as-when">When do you want to start?</label>
+            <select class="input" id="as-when" name="timeline" required data-label="timeline">
+              <option value="">Choose one</option>
+              <option>This month</option><option>This quarter</option><option>Later this year</option><option>Just exploring</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="as-challenge">The challenge, in a sentence or two <span class="opt">(optional)</span></label>
+            <textarea class="input" id="as-challenge" name="challenge" rows="3" maxlength="1200"></textarea>
+          </div>
+        </div>
+        <div class="panel__nav"><button class="btn btn--line" type="button" data-back>Back</button><button class="btn btn--ink" type="button" data-next>Next <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </fieldset>
+
+      <fieldset class="panel" data-panel hidden>
+        <legend class="vh">Where can we reach you?</legend>
+        <h3 aria-hidden="true">Where can we reach you?</h3>
+        <p>We will confirm the call by email. Times are Hong Kong time.</p>
+        <div class="form">
+          <div class="field"><label for="as-name">Name</label><input class="input" id="as-name" name="name" type="text" autocomplete="name" required data-label="name"></div>
+          <div class="field"><label for="as-company">Company</label><input class="input" id="as-company" name="company" type="text" autocomplete="organization" required data-label="company"></div>
+          <div class="field"><label for="as-email">Email</label><input class="input" id="as-email" name="email" type="email" autocomplete="email" required data-label="email address"></div>
+          <div class="field"><label for="as-phone">Phone <span class="opt">(optional)</span></label><input class="input" id="as-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="as-date">Preferred date</label><input class="input" id="as-date" name="date" type="date" required data-label="preferred date" data-min-today></div>
+          <div class="field">
+            <label for="as-slot">Preferred time (HKT)</label>
+            <select class="input" id="as-slot" name="slot" required data-label="preferred time">
+              <option value="">Choose one</option>
+              <option>09:30 to 10:00</option><option>11:00 to 11:30</option><option>14:00 to 14:30</option><option>15:30 to 16:00</option><option>17:00 to 17:30</option>
+            </select>
+          </div>
+          <label class="check"><input type="checkbox" name="consent" id="as-consent" required data-label="consent"><span>I have read and agree with Golden Hero Ltd's <a href="{{root}}privacy-policy/" target="_blank" rel="noopener">privacy policy</a> and <a href="{{root}}terms-of-use/" target="_blank" rel="noopener">terms of use</a>.</span></label>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <div class="panel__nav"><button class="btn btn--line" type="button" data-back>Back</button><button class="btn btn--ink" type="submit">Request assessment <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </fieldset>
+    </form>
+  </div>
+</dialog>
+
+<!-- Job application -->
+<dialog class="dialog on-light" id="dlg-apply" aria-labelledby="ap-title">
+  <div class="dialog__head">
+    <div>
+      <span class="label">Careers</span>
+      <h2 id="ap-title">Send your application</h2>
+    </div>
+    <button class="close-btn" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="dialog__body">
+    <p>Join our team and help us create impactful marketing strategies. Fill in the form and attach your CV to apply.</p>
+    <div data-apply-form="dlg"></div>
+  </div>
+</dialog>
+
+<!-- Cookie preferences -->
+<dialog class="dialog on-light" id="dlg-cookie-prefs" aria-labelledby="ck-title" style="width:min(34rem, calc(100vw - 1.5rem))">
+  <div class="dialog__head">
+    <div>
+      <span class="label">Privacy</span>
+      <h2 id="ck-title">Cookie settings</h2>
+    </div>
+    <button class="close-btn" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="dialog__body">
+    <form data-cookie-form>
+      <label class="toggle"><b>Necessary</b><input type="checkbox" checked disabled aria-describedby="ck-n"><p id="ck-n">Keeps the site working and remembers this choice. Always on.</p></label>
+      <label class="toggle"><b>Analytics</b><input type="checkbox" name="analytics" aria-describedby="ck-a"><p id="ck-a">Statistical information about how the website is used.</p></label>
+      <label class="toggle"><b>Marketing</b><input type="checkbox" name="marketing" aria-describedby="ck-m"><p id="ck-m">Lets us contact you about services that were of interest to you.</p></label>
+      <div class="panel__nav"><button class="btn btn--line" type="button" data-cookie="necessary">Necessary only</button><button class="btn btn--ink" type="submit">Save my choice</button></div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Cookie banner -->
+<section class="cookie" data-cookie-banner aria-label="Cookies" hidden>
+  <h2>Cookies, briefly</h2>
+  <p>We use cookies to run this website and to collect statistics about how it is used. Details are in the <a href="{{root}}privacy-policy/#cookies">privacy policy</a>.</p>
+  <div class="actions">
+    <button class="btn btn--ink btn--sm" type="button" data-cookie="all">Accept all</button>
+    <button class="btn btn--line btn--sm" type="button" data-cookie="necessary">Necessary only</button>
+    <button class="btn btn--line btn--sm" type="button" data-open="cookie-prefs">Choose</button>
+  </div>
+</section>

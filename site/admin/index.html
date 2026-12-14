@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Hero back office</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141312">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gh-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a52"/><stop offset=".45" stop-color="#f6e2a8"/><stop offset="1" stop-color="#c0903f"/></linearGradient>
+    <symbol id="gh-mark" viewBox="0 0 100 100"><g fill="none" stroke="url(#gh-gold)"><path stroke-width="4" d="M47.8 4.05A46 46 0 0 0 47.8 95.95M52.2 4.05A46 46 0 0 1 52.2 95.95"/><path stroke-width="7.4" d="M47.9 28.1H40.4A18.3 18.3 0 0 0 22.1 46.4V53.9A18.3 18.3 0 0 0 40.4 72.2H44.3V50.2H33.3M73.8 24.3V76M51.9 50.2H73.8"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  </defs>
+</svg>
+
+<!-- Sign in -->
+<main class="gate" data-gate>
+  <div class="gate__card">
+    <a class="brand" href="../" aria-label="Golden Hero Ltd, back to the website">
+      <svg aria-hidden="true"><use href="#gh-mark"/></svg>
+      <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span>
+    </a>
+    <h1>Sign in to the <em>inbox</em></h1>
+    <p>Every enquiry, assessment request and job application from the website lands here.</p>
+    <form class="form" data-login novalidate style="grid-template-columns:1fr">
+      <div class="field">
+        <label for="pass">Passcode</label>
+        <input class="input" id="pass" name="pass" type="password" autocomplete="current-password" required aria-describedby="pass-err pass-hint">
+        <p class="err" id="pass-err" role="alert"></p>
+      </div>
+      <button class="btn" type="submit">Sign in <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="gate__hint" id="pass-hint">Demo passcode: <code>goldenhero</code></p>
+    </form>
+    <a class="gate__back" href="../">&larr; Back to the website</a>
+  </div>
+</main>
+
+<!-- App -->
+<div class="app" data-app hidden>
+  <header class="bar">
+    <a class="brand" href="../" aria-label="Golden Hero Ltd, back to the website">
+      <svg aria-hidden="true"><use href="#gh-mark"/></svg>
+      <span class="brand__name"><b>GOLDEN HERO</b><span>BACK OFFICE</span></span>
+    </a>
+    <span class="badge" data-mode title="Where submissions are stored">Checking storage</span>
+    <span class="bar__sp"></span>
+    <a class="btn btn--ghost btn--sm" href="../">View website</a>
+    <button class="btn btn--ghost btn--sm" type="button" data-signout>Sign out</button>
+  </header>
+
+  <div class="work">
+    <nav class="rail" aria-label="Filter the inbox">
+      <h2 class="label">Inbox</h2>
+      <div class="rail__group" data-type-filters>
+        <button type="button" data-type="" aria-pressed="true">Everything <b data-count="all">0</b></button>
+        <button type="button" data-type="enquiry" aria-pressed="false">Enquiries <b data-count="enquiry">0</b></button>
+        <button type="button" data-type="assessment" aria-pressed="false">Assessments <b data-count="assessment">0</b></button>
+        <button type="button" data-type="application" aria-pressed="false">Applications <b data-count="application">0</b></button>
+      </div>
+      <h2 class="label">Status</h2>
+      <div class="rail__group" data-status-filters>
+        <button type="button" data-status="" aria-pressed="true">Any status</button>
+        <button type="button" data-status="new" aria-pressed="false"><i class="dot dot--new"></i>New <b data-count="new">0</b></button>
+        <button type="button" data-status="in-review" aria-pressed="false"><i class="dot dot--in-review"></i>In review <b data-count="in-review">0</b></button>
+        <button type="button" data-status="replied" aria-pressed="false"><i class="dot dot--replied"></i>Replied <b data-count="replied">0</b></button>
+        <button type="button" data-status="archived" aria-pressed="false"><i class="dot dot--archived"></i>Archived <b data-count="archived">0</b></button>
+      </div>
+      <p class="rail__note" data-mode-note></p>
+    </nav>
+
+    <main class="main" id="main">
+      <div class="main__head">
+        <div>
+          <span class="label" data-today></span>
+          <h1>Inbox</h1>
+        </div>
+        <div class="tools">
+          <button class="btn btn--line btn--sm" type="button" data-refresh>Refresh</button>
+          <button class="btn btn--line btn--sm" type="button" data-export>Export CSV</button>
+        </div>
+      </div>
+
+      <dl class="tiles">
+        <div><dt>Waiting for a reply</dt><dd data-tile="new">0</dd></div>
+        <div><dt>In review</dt><dd data-tile="in-review">0</dd></div>
+        <div><dt>Received in the last 7 days</dt><dd data-tile="week">0</dd></div>
+        <div><dt>All time</dt><dd data-tile="all">0</dd></div>
+      </dl>
+
+      <div class="search">
+        <label class="vh" for="q">Search the inbox</label>
+        <input class="input" id="q" type="search" placeholder="Search by name, company, email or reference" autocomplete="off">
+        <span class="label" data-showing aria-live="polite"></span>
+      </div>
+
+      <div class="list" data-list role="list"></div>
+
+      <div class="empty" data-empty hidden>
+        <h2>Nothing here yet</h2>
+        <p>Send a form from the website and it will appear in this list. To see how a full inbox looks, load a few sample entries. They are marked as samples and you can delete them.</p>
+        <div class="tools">
+          <a class="btn btn--ink btn--sm" href="../#contact">Open the contact form</a>
+          <button class="btn btn--line btn--sm" type="button" data-samples>Load sample entries</button>
+        </div>
+      </div>
+      <p class="main__foot"><button type="button" class="linkish" data-samples>Load sample entries</button></p>
+    </main>
+  </div>
+</div>
+
+<!-- Detail -->
+<dialog class="dialog on-light drawer" id="dlg-detail" aria-labelledby="d-title">
+  <div class="dialog__head">
+    <div>
+      <span class="label" data-d-ref></span>
+      <h2 id="d-title" data-d-title></h2>
+    </div>
+    <button class="close-btn" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="dialog__body">
+    <dl class="fields" data-d-fields></dl>
+    <div class="form" style="margin-top:2rem">
+      <div class="field">
+        <label for="d-status">Status</label>
+        <select class="input" id="d-status">
+          <option value="new">New</option><option value="in-review">In review</option><option value="replied">Replied</option><option value="archived">Archived</option>
+        </select>
+      </div>
+      <div class="field" data-d-reply></div>
+      <div class="field field--full">
+        <label for="d-note">Internal note</label>
+        <textarea class="input" id="d-note" rows="3" maxlength="4000" placeholder="Only visible in the back office"></textarea>
+      </div>
+    </div>
+    <div class="panel__nav">
+      <button class="btn btn--line btn--sm danger" type="button" data-d-delete>Delete entry</button>
+      <button class="btn btn--ink" type="button" data-d-save>Save changes</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" data-toasts role="status" aria-live="polite"></div>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
